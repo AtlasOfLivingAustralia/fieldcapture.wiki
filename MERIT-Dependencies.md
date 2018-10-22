@@ -1,6 +1,10 @@
 
-Most ALA services expose some form of JSON based API over HTTPS.  See https://api.ala.org.au for more information.
-The table below describes the dependencies MERIT has on other (mostly ALA) systems which it accesses using their JSON APIs.
+The diagram below illustrates the dependencies MERIT has on external systems.
+Most ALA services expose a JSON based API over HTTPS.  See https://api.ala.org.au for more information.
+
+![MERIT Dependencies](http://www.plantuml.com/plantuml/png/5Oqn3i8m34LtJW47eDwPsXs9CuJ4RIsSDBA_gRWzxVJqblT6Hp94rSjDMjOe7ARN5UZ-8BAq3ujWZNSuMzuQk678MwLTFa8JDFbhVifNsZA5mv9AebbOIquTONo8ibDb4zmBTzr-zMpqSpboAmV_)
+
+The table below describes the dependencies MERIT has on external systems.
 
 | System / component | Description |
 | -------|-------------|

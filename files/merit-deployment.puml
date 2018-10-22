@@ -1,7 +1,7 @@
 @startuml
+title MERIT dependencies
 
 actor user
-
 
 node "merit server" as meritserver {
 
