@@ -1,0 +1,93 @@
+@startuml
+
+actor user
+
+
+node "merit server" as meritserver {
+
+ artifact merit <<grails>>
+
+ artifact ecodata <<grails>>
+
+ database "ecodata data store" <<mongodb>> as ecodatadb
+ file "attached documents" <<filesystem>> as docs
+
+ ecodata --> ecodatadb
+ ecodata --> docs
+
+ merit --> ecodata
+}
+
+
+
+node "ALA auth server" as authserver {
+
+    artifact CAS <<j2ee>> as cas
+    artifact "User details" <<grails>> as userdetails
+    artifact "API key service" <<grails>> as apikey
+
+    database "ALA user data" <<mysql>> as users
+    database "CAS tickets" <<mongodb>> as castickets
+    database "API key data" <<mysql>> as apidb
+
+    cas --> castickets
+    cas --> users
+    apikey --> apidb
+
+    userdetails --> users
+}
+
+node "ALA lists server" {
+    artifact lists <<grails>>
+    database "lists data" <<mysql>> as listsdb
+
+    lists -> listsdb
+}
+
+node "ALA spatial server" as spatialserver {
+    artifact geoserver
+    artifact "spatial service" <<grails>> as spatialservice
+    database "spatial data" <<postgres>> as spatialdb
+
+    geoserver --> spatialdb
+    spatialservice --> spatialdb
+}
+
+node "ALA biocache server" {
+    artifact biocache <<grails>>
+}
+
+node "PDF generation server" {
+  artifact pdfgen <<dropwizard>>
+  artifact wkhtml2pdf
+  pdfgen -> wkhtml2pdf
+}
+
+node "SMTP server" as smtp {
+}
+
+node "Google maps server" as maps {
+}
+
+node "Browser" as browser {
+}
+
+meritserver -[hidden]down-> authserver
+meritserver -[hidden]down-> spatialserver
+
+user -right-> browser
+browser -right-> merit :<<HTTPS>>
+browser -down-> cas :<<HTTPS>>\nLogin
+browser -down-> biocache :<<HTTPS>>\nSearch species/display species information
+browser -> geoserver :<<HTTPS>>\nDisplay sites
+browser -> maps
+
+merit -up-> cas :<<JSON/HTTPS>>\nValidate CAS service tickets
+merit -up-> userdetails :<<JSON/HTTPS>>\nLookup user information from ID
+
+merit -down-> pdfgen :<<HTTPS>>\nConverts documents/reports to PDF
+merit -up-> lists :<<JSON/HTTPS>>\nSpecies lists for activity forms
+merit -up-> smtp :<<SMTP>>\nemail alerts for workflow changes
+ecodata -down-> spatialservice :<<JSON/HTTPS>>\nMetadata for sites (e.g. State/Electorate)
+ecodata -> apikey :<<JSON/HTTPS>>\nValidates client API keys
+@enduml
