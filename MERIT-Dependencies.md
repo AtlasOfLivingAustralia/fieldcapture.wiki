@@ -23,6 +23,6 @@ The table below describes the dependencies MERIT has on external systems.
 | geoserver | Some sites (known shapes) in MERIT are displayed as image tiles generated and served by the ALA geoserver installation | [geoserver](http://geoserver.org) |
 | PDF generation service | The PDF generation service uses wkhtmltopdf and the open office document to PDF converter to generate PDF documents for display in the browser and download | [PDF generation service (https://github.com/AtlasOfLivingAustralia/pdf-service)|
 | ALA biocache service | Species name searches are directed to the ALA biocache.  Once selected, species profile information is retrieved from the ALA bie |
-| ALA lists service | The ALA lists service maintains species lists used to provide selection lists for species fields on activity or report forms.  | [ALA lists] (https://github.com/AtlasOfLivingAustralia/specieslist-webapp) |
+| ALA lists service | The ALA lists service maintains species lists used to provide selection lists for species fields on activity or report forms.  | [ALA lists](https://github.com/AtlasOfLivingAustralia/specieslist-webapp) |
 | Google maps service | The base layers for the maps displayed in MERIT come from the Google Maps service. | |
 | Google charts service | The charts generated on the MERIT dashboards are generated using the Google charts API | |
