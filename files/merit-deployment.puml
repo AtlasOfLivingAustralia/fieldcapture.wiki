@@ -5,20 +5,19 @@ actor user
 
 node "merit server" as meritserver {
 
- artifact merit <<grails>>
-
- artifact ecodata <<grails>>
-
- database "ecodata data store" <<mongodb>> as ecodatadb
- file "attached documents" <<filesystem>> as docs
-
- ecodata --> ecodatadb
- ecodata --> docs
-
- merit --> ecodata
+ artifact merit <<grails>> {
+    component "forms plugin" <<grails plugin>> as forms
+    component "ala maps plugin" <<grails plugin>> as alamaps
+    component "ala auth plugin" <<grails plugin>> as authplugin
+ }
 }
 
 
+node ecodataserver {
+    artifact ecodata <<grails>>
+}
+
+ merit -> ecodata
 
 node "ALA auth server" as authserver {
 
@@ -72,8 +71,6 @@ node "Google maps server" as maps {
 node "Browser" as browser {
 }
 
-meritserver -[hidden]down-> authserver
-meritserver -[hidden]down-> spatialserver
 
 user -right-> browser
 browser -right-> merit :<<HTTPS>>
@@ -82,12 +79,10 @@ browser -down-> biocache :<<HTTPS>>\nSearch species/display species information
 browser -> geoserver :<<HTTPS>>\nDisplay sites
 browser -> maps
 
-merit -up-> cas :<<JSON/HTTPS>>\nValidate CAS service tickets
-merit -up-> userdetails :<<JSON/HTTPS>>\nLookup user information from ID
+authplugin -up-> cas :<<JSON/HTTPS>>\nValidate CAS service tickets
+authplugin -up-> userdetails :<<JSON/HTTPS>>\nLookup user information from ID
 
 merit -down-> pdfgen :<<HTTPS>>\nConverts documents/reports to PDF
 merit -up-> lists :<<JSON/HTTPS>>\nSpecies lists for activity forms
 merit -up-> smtp :<<SMTP>>\nemail alerts for workflow changes
-ecodata -down-> spatialservice :<<JSON/HTTPS>>\nMetadata for sites (e.g. State/Electorate)
-ecodata -> apikey :<<JSON/HTTPS>>\nValidates client API keys
 @enduml
