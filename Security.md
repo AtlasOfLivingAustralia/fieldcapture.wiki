@@ -1,5 +1,6 @@
-## Authorisation
-Users of MERIT (and BioCollect) are expected to be authenticated by an instance of the Central Authentication Server (CAS).
+## Authentication
+Users of MERIT (and BioCollect) are expected to be authenticated by an instance of the Central Authentication Server [CAS](https://apereo.github.io/cas/5.3.x/index.html).  See [CAS protocol](https://apereo.github.io/cas/4.2.x/protocol/CAS-Protocol.html) for an explanation of the CAS protocol.  
+
 The CAS instance to be used is specified using the 
 ```
 security.cas.casServerUrlPrefix
@@ -8,7 +9,7 @@ configuration item.
 
 The login sequence is coordinated using the [ALA CAS Plugin](https://github.com/AtlasOfLivingAustralia/ala-auth-plugin).
 
-## Access Control
+## Authorisation / Access Control
 Access control in MERIT is implemented via a combination of roles and an access control list (ACL) stored in ecodata.
 
 ### MERIT Roles
