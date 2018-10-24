@@ -7,7 +7,7 @@ security.cas.casServerUrlPrefix
 ```
 configuration item.
 
-The login sequence is coordinated using the [ALA CAS Plugin](https://github.com/AtlasOfLivingAustralia/ala-auth-plugin).
+The CAS interface and login sequence is coordinated by the [ALA CAS Plugin](https://github.com/AtlasOfLivingAustralia/ala-auth-plugin).
 
 ## Authorisation / Access Control
 Access control in MERIT is implemented via a combination of roles and an access control list (ACL) stored in ecodata.
