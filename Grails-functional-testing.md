@@ -4,7 +4,16 @@ To make the tests more useful and to avoid having to update them when ecodata ch
 
 _The functional tests require that you have run npm install so the chromedriver and phantomjs web drivers are installed_
 
-To run the tests on your laptop there is a script: runFunctionalTests.sh in the /scripts directory of fieldcapture.  This script expects that neither ecodata nor MERIT is currently running.  This is the same script the travis build uses to execute the functional tests.
+To run the tests on your laptop there is a script: runFunctionalTests.sh in the /scripts directory of fieldcapture.  This is the same script the travis build uses to execute the functional tests.
+
+This script expects that neither ecodata nor MERIT is currently running.  
+
+To run this script locally, pass the path to your local ecodata project as the second argument of the script to prevent the script from cloning ecodata from github.
+
+`cd scripts`
+`./runFunctionalTests.sh chrome ../../ecodata`
+
+
 If you have cloned the ecodata project in the same parent folder as the fieldcapture project, the script will use your current version of ecodata.  Otherwise, it will clone ecodata and use the dev branch by default.
 
 Executing the tests in this way requires a full start of both ecodata and MERIT so is too slow for developing new tests.  To run tests in your IDE environment:
