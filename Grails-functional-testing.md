@@ -18,3 +18,6 @@ Executing the tests in this way requires a full start of both ecodata and MERIT 
 5) Run the tests using the baseUrl of http://devt.ala.org.au:8087/fieldcapture to use the currently running MERIT instance. This avoids incurring the full startup time of MERIT.  The -Dgev.env will run the tests using the chrome web driver.  
 `grails -Dgeb.env=chrome test-app functional: -echoOut -baseUrl=http://devt.ala.org.au:8087/fieldcapture`
 
+### Writing functional tests
+1. Note that when running ecodata and fieldcapture for functional tests, CAS is stubbed using the wiremock library.  This means accessing those apps in the browser will not work when the tests aren't running as the tests launch the wiremock proxy.  
+2. The FieldcaptureFunctionalTest base class contains a method 'useDataSet(dataSetName)' which will drop the database, then run a mongo script expected to be located at: /test/functional/resources/<dataSetName>/loadDataSet.js. This script should load any data expected to be in the database at the commencement of the tests.   
