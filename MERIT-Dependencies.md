@@ -26,3 +26,4 @@ The table below describes the dependencies MERIT has on external systems.
 | ALA lists service | The ALA lists service maintains species lists used to provide selection lists for species fields on activity or report forms.  | [ALA lists](https://github.com/AtlasOfLivingAustralia/specieslist-webapp) |
 | Google maps service | The base layers for the maps displayed in MERIT come from the Google Maps service. | |
 | Google charts service | The charts generated on the MERIT dashboards are generated using the Google charts API | |
+| ABN lookup service | MERIT supports looking up organisation names via the organisation ABN.  The Australia Business Register web services are used for this purpose |

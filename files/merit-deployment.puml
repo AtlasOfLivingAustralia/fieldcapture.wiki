@@ -71,6 +71,10 @@ node "Google maps server" as maps {
 node "Browser" as browser {
 }
 
+node "ABN lookup service" as abnLookup {
+}
+
+
 
 user -right-> browser
 browser -right-> merit :<<HTTPS>>
@@ -85,4 +89,5 @@ authplugin -up-> userdetails :<<JSON/HTTPS>>\nLookup user information from ID
 merit -down-> pdfgen :<<HTTPS>>\nConverts documents/reports to PDF
 merit -up-> lists :<<JSON/HTTPS>>\nSpecies lists for activity forms
 merit -up-> smtp :<<SMTP>>\nemail alerts for workflow changes
+merit -down-> abnLookup :<<JSON/HTTPS>>\Look up organisation ABN
 @enduml
