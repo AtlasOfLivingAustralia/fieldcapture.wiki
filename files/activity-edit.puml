@@ -1,0 +1,35 @@
+@startuml
+User -> "Activity Form Page" as browser : edit data
+browser -> browser : initialise script
+browser -> ReportMaster : <javascript events>
+ReportMaster -> ReportMaster : isDirty()
+ReportMaster -> amplify : store(formData)
+note right : Once the data is modified, \nedits are saved every minute to local storage
+
+ReportMaster -> browser : addEventHandler('unload')
+
+note right: An unload event handler is registered to warn the user \nthat if they leave the page data will be unsaved
+
+alt form is saved
+
+User -> browser : Save
+   ReportMaster -> MERIT : save()
+   alt save is successful
+     MERIT --> ReportMaster: success
+     ReportMaster -> "amplify (Local Storage)" : store(null)
+   else save failed
+     MERIT --> ReportMaster: failure
+     note right: the save could fail due to \nsession timeout or network failure
+
+     ReportMaster -> browser: display message to user
+   end
+
+else editing is cancelled
+
+User -> browser : Cancel
+    ReportMaster -> "amplify (Local Storage)" : store(null)
+
+
+end
+
+@enduml

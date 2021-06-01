@@ -1,0 +1,15 @@
+@startuml
+User -> "Activity Form Page" as browser : /activity/enterData
+browser -> browser : initialise script
+browser -> ReportMaster : <new>
+ReportMaster -> ReportMaster : autoSaveModel(this)
+note right : The autoSaveModel function is used in MERIT to store\n form data to local storage and register page unload callbacks
+loop foreach output
+
+   browser -> "amplify (Local Storage)" : store(activityRecoveryDataKey)
+   "amplify (Local Storage)" --> browser : recovery data
+   browser -> "Output Model" : <new>(recovery data for output OR saved data)
+   browser -> ReportMaster : register(outputModel)
+end
+
+@enduml
