@@ -24,8 +24,8 @@ Executing the tests in this way requires a full start of both ecodata and MERIT 
 `chmod u+x scripts/*.sh'
 4) Start fieldcapture using the grails test environment: 
 `grails run-app -Dgrails.server.port.http=8087 -Dgrails.env=test`
-5) Run the tests using the baseUrl of http://devt.ala.org.au:8087/fieldcapture to use the currently running MERIT instance. This avoids incurring the full startup time of MERIT.  The -Dgev.env will run the tests using the chrome web driver.  
-`grails -Dgeb.env=chrome test-app functional: -echoOut -baseUrl=http://devt.ala.org.au:8087/fieldcapture`
+5) Run a single test using Intellj or all tests using gradle. Use -Dgev.env=chrome (the default) to run with chrome or -Dgeb.env=chromeHeadless to run the tests in the background, which is useful when running the full test suite. 
+`./gradlew -Dgeb.env=chrome integrationTest`
 
 ### Writing functional tests
 1. Note that when running ecodata and fieldcapture for functional tests, CAS is stubbed using the wiremock library.  This means accessing those apps in the browser will not work when the tests aren't running as the tests launch the wiremock proxy.  
