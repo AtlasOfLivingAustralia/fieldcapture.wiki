@@ -1,13 +1,8 @@
 ## Authentication
-Users of MERIT (and BioCollect) are expected to be authenticated by an instance of the Central Authentication Server [CAS](https://apereo.github.io/cas/5.3.x/index.html).  See [CAS protocol](https://apereo.github.io/cas/4.2.x/protocol/CAS-Protocol.html) for an explanation of the CAS protocol.  
+Users of MERIT (and BioCollect) are authenticated using the OpenID Connect (oidc) protocol with the authorization code flow.  The implementation is via the [ala-auth-plugin](https://github.com/AtlasOfLivingAustralia/ala-security-project/tree/develop/ala-auth) which uses the pac4j library to implement the authentication flow.
 
-The CAS instance to be used is specified using the 
-```
-security.cas.casServerUrlPrefix
-```
-configuration item.
+See [openid.net](https://openid.net/developers/how-connect-works/) for an explanation of the OpenID Connect protocol.  
 
-The CAS interface and login sequence is coordinated by the [ALA CAS Plugin](https://github.com/AtlasOfLivingAustralia/ala-auth-plugin).
 
 ## Authorisation / Access Control
 Access control in MERIT is implemented via a combination of roles and an access control list (ACL) stored in ecodata.
