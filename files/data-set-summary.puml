@@ -1,0 +1,25 @@
+@startuml
+
+[*] -> Planned : /mint identifier
+
+
+state Planned {
+    [*] -down-> WaitingForCollection
+    WaitingForCollection -down-> RetrievingSpatialDataAndSpecies : /collection received
+}
+
+
+Planned -> SyncError : No /collection received within 2 mins
+Planned -> SyncError : Failed to get spatial data and species
+
+state SyncError {
+  SyncError: Resync is possible if \n /collection was received
+}
+
+Planned -down-> Started : Spatial data and species retrieved
+
+Started -> Started : User data entry
+
+Started -down-> Finished : User marks data set summary as finished
+
+@enduml
