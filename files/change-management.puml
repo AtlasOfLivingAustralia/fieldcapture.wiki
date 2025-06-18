@@ -1,0 +1,84 @@
+@startuml
+| End user |
+start
+:New email from merit@ala.org.au; <<input>>
+
+| Freshdesk |
+if (email matches existing ticket) then (yes))
+  :Existing ticket found;
+  :Update existing ticket with new email content;
+  :Set ticket status to "Open";
+  :Status email "Customer response" \n sent to assigned Agent email;
+  end
+else (no)
+  :New ticket created with tag ALA_MERIT \n            auto-assigned to Chris;
+  :Status email "Assigned to Group" \n sent to group admin users;
+  :Status email "Ticket Assigned" \n   sent to my personal email;
+endif
+
+| Agent |
+:Assign ticket type;
+note right
+ Incident,
+ Problem,
+ Feature Request,
+ Question,
+ Provisioning
+end note
+:Assign Agent;
+
+| Freshdesk |
+:Status email "Ticket Type Assigned" \n sent to assigned agents email;
+
+| Agent |
+: Action ticket;
+
+
+if (action requires code modification) then (true)
+  : Create a new GitHub issue;
+
+  | Github |
+  : New issue created;
+
+  | Agent |
+  : Copy ticket URL into GitHub issue;
+
+endif
+
+| Agent |
+
+: Respond to ticket;
+: Assign status;
+
+note right
+Open,
+Pending,
+Waiting on Customer,
+Resolved,
+Waiting on Third Party
+end note
+
+| Freshdesk |
+: Reply email sent to user who sent original email;
+if (status is "Resolved") then (yes)
+  : Status email "Ticket Resolved" \n sent to End user email;
+  : Ticket removed from default view;
+  stop
+else (no)
+  : Status email "Ticket Updated" \n sent to End user email;
+split
+| End user |
+: Reply email received; <<output>>
+
+stop
+split again
+| Freshdesk |
+switch (two weeks without response and status "Waiting on Customer"?)
+ case (yes)
+ : Set status to "Closed";
+ stop
+endswitch
+
+
+
+@enduml
